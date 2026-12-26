@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kevin's Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Menu -->
+<div class="menu">
+  <a href="index.html">Home</a>
+  <a href="cv.html">My CV</a>
+  <a href="projects.html">My Projects</a>
+</div>
+
+<div class="content">
+  <h1>My Projects</h1>
+
+  <!-- Links to each part of this page -->
+  <ol>
+    <li><a href="#store">My e-commerce business</a></li>
+    <li><a href="#calculator">Break-even calculator</a></li>
+    <li><a href="#website">This website</a></li>
+  </ol>
+
+  <!-- Project 1 -->
+  <h2 id="store">1. My e-commerce business</h2>
+  <img src="store.jpg" alt="A delivery box" class="project-image">
+  <p>I have my own e-commerce business, which means I sell online. It lets me practice what I study in business.</p>
+
+  <!-- Project 2 -->
+  <h2 id="calculator">2. Break-even calculator</h2>
+  <img src="calculator.jpg" alt="A calculator next to a keyboard" class="project-image">
+  <p>The break-even point is how many products a store must sell to cover its costs. After that, it makes a profit. The numbers below are only an example, so try your own.</p>
+
+  <label for="fixed">Fixed costs per month, like ads ($):</label>
+  <input type="number" id="fixed" value="100">
+
+  <label for="price">Selling price of one product ($):</label>
+  <input type="number" id="price" value="20">
+
+  <label for="cost">Cost of one product ($):</label>
+  <input type="number" id="cost" value="12">
+
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+  <!-- Project 3 -->
+  <h2 id="website">3. This website</h2>
+  <img src="website.jpg" alt="Screenshot of my home page" class="project-image">
+  <p>This is my General Computing project. It has:</p>
+  <ul>
+    <li>3 HTML pages linked together</li>
+    <li>1 CSS file for the colors and style</li>
+    <li>A small JavaScript function for the calculator</li>
+  </ul>
+
+  <!-- The photos that are not mine -->
+  <h2>Photo credits</h2>
+  <p>These photos are from Flickr, with a <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> license. I cropped them.</p>
+  <ul>
+    <li>Box: <a href="https://www.flickr.com/photos/67297133@N00/16249902274">photo by Boril Gourinov</a></li>
+    <li>Dumbbells: <a href="https://www.flickr.com/photos/hankhession/8055418854">photo by Hank Hession</a></li>
+    <li>Guitar: <a href="https://www.flickr.com/photos/geraldfittipaldi/16094788718/">photo by Gerald  Fittipaldi</a></li>
+    <li>Calculator: <a href="https://www.flickr.com/photos/microsiervos/20335112139">photo by Microsiervos</a></li>
+  </ul>
+</div>
+
+<script>
+function calculate() {
+  // Read the numbers from the boxes
+  var fixed = Number(document.getElementById("fixed").value);
+  var price = Number(document.getElementById("price").value);
+  var cost = Number(document.getElementById("cost").value);
+  var result = document.getElementById("result");
+
+  // Profit from selling one product
+  var profit = price - cost;
+
+  if (profit <= 0) {
+    result.innerHTML = "The price must be higher than the cost.";
+  } else {
+    // Math.ceil rounds up, because we can't sell half a product
+    var products = Math.ceil(fixed / profit);
+    result.innerHTML = "You must sell " + products + " products to cover your costs.";
+  }
+}
+</script>
+
+<!-- Bottom of the page -->
+<div class="footer">
+  <p>&copy; 2026 Kevin - General Computing Project - Lebanese University</p>
+</div>
+
+</body>
+</html>
